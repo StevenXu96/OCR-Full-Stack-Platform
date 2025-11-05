@@ -1,0 +1,21 @@
+version: '3.8'
+services:
+  backend:
+    build: ./backend
+    ports:
+      - '8000:8000'
+    volumes:
+      - ./backend/storage:/app/storage
+    environment:
+      - STORAGE_DIR=/app/storage
+      - USE_S3=${USE_S3:-false}
+      - S3_BUCKET=${S3_BUCKET:-}
+      - S3_PREFIX=${S3_PREFIX:-ocr}
+      - AWS_REGION=${AWS_REGION:-us-east-1}
+    depends_on: []
+  frontend:
+    build: ./frontend
+    ports:
+      - '3000:3000'
+    depends_on:
+      - backend
